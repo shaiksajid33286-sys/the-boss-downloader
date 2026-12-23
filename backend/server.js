@@ -8,15 +8,55 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
-    res.send("THE BOSS DOWNLOADER BACKEND IS WORKING!");
+  res.send("THE BOSS DOWNLOADER BACKEND IS WORKING!");
 });
 
-app.post("/api/instagram", (req, res) => {
-    res.status(501).json({
-        error: "Video processing is not connected yet."
+app.post("/api/instagram", async (req, res) => {
+  try {
+    const { url } = req.body;
+
+    if (!url || !url.includes("instagram.com")) {
+      return res.status(400).json({
+        error: "Please enter a valid public Instagram URL."
+      });
+    }
+
+    if (!process.env.RAPIDAPI_KEY) {
+      return res.status(500).json({
+        error: "RapidAPI key is not configured."
+      });
+    }
+
+    const apiUrl = new URL(
+      "https://instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com/fetch"
+    );
+
+    apiUrl.searchParams.set("url", url);
+
+    const response = await fetch(apiUrl, {
+      method: "GET",
+      headers: {
+        "x-rapidapi-key": process.env.RAPIDAPI_KEY,
+        "x-rapidapi-host":
+          "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com"
+      }
     });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json(data);
+    }
+
+    res.json(data);
+
+  } catch (error) {
+    res.status(500).json({
+      error: "Unable to process this Instagram link."
+    });
+  }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-    console.log("Server running on port " + PORT);
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
 });
