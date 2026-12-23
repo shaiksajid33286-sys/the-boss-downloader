@@ -37,7 +37,7 @@ app.post("/api/instagram", async (req, res) => {
       method: "GET",
       headers: {
         "x-rapidapi-key": process.env.RAPIDAPI_KEY,
-        "x-rapidapi-host":
+        "x-rapidapi-host":'507d9005b3msh2250e40aafb378ep186711jsn21a774a45479',
           "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com"
       }
     });
