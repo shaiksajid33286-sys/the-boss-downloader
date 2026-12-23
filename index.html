@@ -233,7 +233,7 @@ button.textContent="PLEASE WAIT...";
 message.textContent="Connecting to the download service...";
 
 try{
-const response=await fetch("/api/instagram",{
+const response=awaitfetch("https://the-boss-downloader.onrender.com/api/instagram",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({url:url,quality:quality})
